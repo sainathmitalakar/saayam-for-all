@@ -1,0 +1,31 @@
+config:
+  aws:region: us-east-1
+  app:name: ha-platform
+  app:environment: dev
+
+  # Network - smaller CIDR for dev
+  vpc:cidr: 10.10.0.0/16
+
+  # EKS - smaller cluster for dev
+  eks:version: "1.29"
+  eks:node-instance-types: ["t3.medium"]
+  eks:min-size: 1
+  eks:max-size: 3
+  eks:desired-size: 1
+
+  # Aurora - single region, smaller instance for dev
+  aurora:engine: aurora-mysql
+  aurora:engine-version: "8.0.mysql_aurora.3.05.2"
+  aurora:instance-class: db.t4g.medium
+
+  # MSK - smaller configuration for dev
+  msk:kafka-version: "3.6.0"
+  msk:instance-type: kafka.t3.small
+
+  # Monitoring - shorter retention for dev
+  monitoring:enable-prometheus: true
+  monitoring:retention-days: 7
+
+  # Security - more permissive for dev
+  security:enable-waf: false
+  security:allowed-cidr-blocks: ["0.0.0.0/0"]

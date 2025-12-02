@@ -1,0 +1,31 @@
+config:
+  aws:region: us-east-1
+  app:name: ha-platform
+  app:environment: prod
+
+  # Network
+  vpc:cidr: 10.0.0.0/16
+
+  # EKS - full production configuration
+  eks:version: "1.29"
+  eks:node-instance-types: ["m5.large", "m5.xlarge", "m5.2xlarge"]
+  eks:min-size: 3
+  eks:max-size: 20
+  eks:desired-size: 6
+
+  # Aurora - production optimized
+  aurora:engine: aurora-mysql
+  aurora:engine-version: "8.0.mysql_aurora.3.05.2"
+  aurora:instance-class: db.r6g.xlarge
+
+  # MSK - production configuration
+  msk:kafka-version: "3.6.0"
+  msk:instance-type: kafka.m5.xlarge
+
+  # Monitoring
+  monitoring:enable-prometheus: true
+  monitoring:retention-days: 90
+
+  # Security - strict production settings
+  security:enable-waf: true
+  security:allowed-cidr-blocks: ["10.0.0.0/8", "172.16.0.0/12"]

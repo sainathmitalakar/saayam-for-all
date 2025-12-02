@@ -1,0 +1,93 @@
+name: multi-region-ha-infrastructure
+runtime: python
+description: Production-grade multi-region high-availability infrastructure for 99.9999% uptime
+
+template:
+  config:
+    # Global configuration
+    aws:region:
+      description: Primary AWS region
+      default: us-east-1
+
+    # Application configuration
+    app:name:
+      description: Application name
+      default: ha-platform
+
+    app:environment:
+      description: Environment (dev, staging, qa, testing, prod)
+      default: dev
+
+    # Network configuration
+    vpc:cidr:
+      description: VPC CIDR block
+      default: 10.0.0.0/16
+
+    vpc:enable-dns-hostnames:
+      description: Enable DNS hostnames in VPC
+      default: true
+
+    vpc:enable-dns-support:
+      description: Enable DNS support in VPC
+      default: true
+
+    # EKS configuration
+    eks:version:
+      description: EKS cluster version
+      default: "1.29"
+
+    eks:node-instance-types:
+      description: EKS node instance types
+      default: ["t3.medium", "t3.large"]
+
+    eks:min-size:
+      description: Minimum number of EKS nodes
+      default: 3
+
+    eks:max-size:
+      description: Maximum number of EKS nodes
+      default: 10
+
+    eks:desired-size:
+      description: Desired number of EKS nodes
+      default: 3
+
+    # Aurora configuration
+    aurora:engine:
+      description: Aurora engine type
+      default: aurora-mysql
+
+    aurora:engine-version:
+      description: Aurora engine version
+      default: "8.0.mysql_aurora.3.05.2"
+
+    aurora:instance-class:
+      description: Aurora instance class
+      default: db.r6g.large
+
+    # MSK configuration
+    msk:kafka-version:
+      description: Kafka version for MSK
+      default: "3.6.0"
+
+    msk:instance-type:
+      description: MSK broker instance type
+      default: kafka.m5.large
+
+    # Monitoring configuration
+    monitoring:enable-prometheus:
+      description: Enable Prometheus monitoring
+      default: true
+
+    monitoring:retention-days:
+      description: CloudWatch log retention days
+      default: 30
+
+    # Security configuration
+    security:enable-waf:
+      description: Enable WAF protection
+      default: true
+
+    security:allowed-cidr-blocks:
+      description: Allowed CIDR blocks for access
+      default: ["0.0.0.0/0"]
